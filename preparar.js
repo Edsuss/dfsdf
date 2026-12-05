@@ -10,9 +10,9 @@ if(!m.includes('EqBubbleService'))m=m.replace('</application>','    <service and
 // visibilidade de pacotes (Android 11+) para detectar Shizuku e Brevent
 if(!m.includes('<queries>'))m=m.replace('</manifest>','    <queries>\n        <package android:name="moe.shizuku.privileged.api" />\n        <package android:name="me.piebridge.brevent" />\n    </queries>\n</manifest>');
 fs.writeFileSync(man,m);
-// o Shizuku exige Android 6+ (minSdk 23)
+// o Shizuku exige Android 7+ (minSdk 24)
 const vg=path.join('android','variables.gradle');
-if(fs.existsSync(vg)){let v=fs.readFileSync(vg,'utf8');v=v.replace(/minSdkVersion\s*=\s*\d+/,'minSdkVersion = 23');fs.writeFileSync(vg,v);}
+if(fs.existsSync(vg)){let v=fs.readFileSync(vg,'utf8');v=v.replace(/minSdkVersion\s*=\s*\d+/,'minSdkVersion = 24');fs.writeFileSync(vg,v);}
 // dependencias do Shizuku no build.gradle do app
 const gp=path.join('android','app','build.gradle');let g=fs.readFileSync(gp,'utf8');
 if(!g.includes('dev.rikka.shizuku'))g=g.replace(/dependencies\s*\{/,x=>x+"\n    implementation 'dev.rikka.shizuku:api:13.1.5'\n    implementation 'dev.rikka.shizuku:provider:13.1.5'");
